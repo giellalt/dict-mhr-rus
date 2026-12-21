@@ -1,0 +1,130 @@
+<!-- Dictionary root -->
+<!ELEMENT r (e+)>
+<!ATTLIST r
+    xmlns:xsi CDATA #REQUIRED
+    xmlns:xs CDATA #REQUIRED
+    xmlns:hfp CDATA #REQUIRED
+    xmlns:fn CDATA #REQUIRED
+    xsi:noNamespaceSchemaLocation CDATA #REQUIRED
+    xml:lang CDATA #REQUIRED
+>
+
+<!-- Dictionary entry -->
+<!ELEMENT e (#PCDATA | lg | mg)*>
+<!ATTLIST e
+    exclude CDATA #IMPLIED
+>
+
+<!-- Lemma group -->
+<!ELEMENT lg (l, stg?, stress?, end?, compg?, tg?)>
+
+<!-- Lemma -->
+<!ELEMENT l (#PCDATA)>
+<!ATTLIST l
+    pos CDATA #IMPLIED
+    hid CDATA #IMPLIED
+    type CDATA #IMPLIED
+>
+
+<!-- Stem group -->
+<!ELEMENT stg (st)>
+
+<!-- Stem -->
+<!ELEMENT st (#PCDATA)>
+<!ATTLIST st
+    Contlex CDATA #IMPLIED
+>
+
+<!-- Stress -->
+<!ELEMENT stress (#PCDATA)>
+
+<!-- Comparison group -->
+<!ELEMENT compg (comp+)>
+<!ATTLIST compg
+    drv CDATA #IMPLIED
+    type CDATA #IMPLIED
+>
+
+<!-- Comparison form -->
+<!ELEMENT comp (#PCDATA)>
+<!ATTLIST comp
+    ord CDATA #REQUIRED
+    u CDATA #IMPLIED
+    pos CDATA #IMPLIED
+    ms CDATA #IMPLIED
+    type CDATA #IMPLIED
+    drv CDATA #IMPLIED
+>
+
+<!-- Translation group -->
+<!ELEMENT tg ((com | pos)*, t+)>
+<!ATTLIST tg
+    xml:lang CDATA #REQUIRED
+    type CDATA #IMPLIED
+>
+
+<!-- Translation -->
+<!ELEMENT t (#PCDATA | com | pos | argg | posType | compg)*>
+<!ATTLIST t
+    pos CDATA #IMPLIED
+    descript CDATA #IMPLIED
+>
+
+<!-- Comment -->
+<!ELEMENT com (#PCDATA | com | posType)*>
+<!ATTLIST com
+    type CDATA #IMPLIED
+>
+
+<!-- Part-of-speech category -->
+<!ELEMENT posType (#PCDATA)>
+
+<!-- Part of speech -->
+<!ELEMENT pos (#PCDATA)>
+
+<!-- Argument group -->
+<!ELEMENT argg (#PCDATA | com)*>
+
+<!-- End -->
+<!ELEMENT end (#PCDATA)>
+
+<!-- Meaning group -->
+<!ELEMENT mg (#PCDATA | tg | xg | defNative | compg | semRel | pos | com | posType | argg)*>
+<!ATTLIST mg
+    domain CDATA #IMPLIED
+    no CDATA #IMPLIED
+>
+
+<!-- Example group -->
+<!ELEMENT xg (#PCDATA | x | xt | tx)*>
+<!ATTLIST xg
+    type CDATA #IMPLIED
+>
+
+<!-- Example in the source language -->
+<!ELEMENT x (#PCDATA)>
+<!ATTLIST x
+    src CDATA #IMPLIED
+>
+
+<!-- Example translation -->
+<!ELEMENT xt (#PCDATA | com | argg | posType)*>
+<!ATTLIST xt
+    xml:lang CDATA #REQUIRED
+>
+
+<!-- Tx -->
+<!ELEMENT tx (#PCDATA | com)*>
+
+<!-- Def Native -->
+<!ELEMENT defNative (#PCDATA)>
+<!ATTLIST defNative
+    type CDATA #REQUIRED
+>
+
+<!-- Semantic relation -->
+<!ELEMENT semRel (#PCDATA)>
+<!ATTLIST semRel
+    type CDATA #REQUIRED
+    u CDATA #IMPLIED
+>
